@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 
 const here = resolve(fileURLToPath(import.meta.url), '..');
-const outDir = resolve(process.env.MAKEFUN_OUTPUT_DIR || join(here, 'out'));
+const outDir = resolve(process.env.MAKEFUN_OUTPUT_DIR ?? '/output');
 
 mkdirSync(outDir, { recursive: true });
 cpSync(join(here, 'game'), join(outDir, 'game'), { recursive: true });
