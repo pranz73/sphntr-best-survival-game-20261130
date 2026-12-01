@@ -42,6 +42,8 @@ export function dayProgress(game) {
 }
 
 export function addMessage(game, text) {
+  const last = game.messages[game.messages.length - 1];
+  if (last && last.text === text) return; // never spam the same line twice
   game.messages.push({ text, t: 0 });
   if (game.messages.length > 5) game.messages.shift();
 }
@@ -86,8 +88,11 @@ function spawnWisps(game, count) {
 
 function tryGather(game, dt) {
   const p = game.player;
+  const bd = Math.hypot(game.world.beacon.x - p.x, game.world.beacon.y - p.y);
+  const beaconTarget = bd < CONFIG.gatherRange ? game.world.beacon : null;
   const target = nearestResource(game.world, p.x, p.y, CONFIG.gatherRange)
-    || nearestBuilding(game.world, p.x, p.y, CONFIG.gatherRange);
+    || nearestBuilding(game.world, p.x, p.y, CONFIG.gatherRange)
+    || beaconTarget;
   if (!target) { p.gatherTimer = 0; p.gatherTarget = null; return; }
   if (p.gatherTarget !== target) { p.gatherTimer = 0; p.gatherTarget = target; }
   p.gatherTimer += dt;

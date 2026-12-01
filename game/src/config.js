@@ -29,12 +29,12 @@ export const CONFIG = {
 
   wispHp: 3,
   wispSpeed: 150,
-  wispDamage: 8,
-  wispTouchCooldownSec: 0.9,
+  wispDamage: 6,
+  wispTouchCooldownSec: 1.4,
   bruteHp: 14,
   bruteSpeed: 95,
   bruteDamage: 20,
-  wispsPerNight: 5,
+  wispsPerNight: 4,
 
   lanternRadius: 190,
   lanternFuelMax: 1,         // one sunshard refills a lantern for a night
